@@ -134,7 +134,7 @@ const HOOKS_DIR = path.join(__dirname, 'page-hooks');
 const IMAGES_DIR = path.join(__dirname, '..', '..', 'images');
 
 // Same icon as the extension (manifest.json `icons` + `action.default_icon`):
-// images/icon_128_blue.png. app/packaging/icon.{png,ico,icns} is generated from it
+// images/icon_128_blue.png. app/packaging/icon.{png,ico} is generated from it
 // for the installers; the window/tray use the source PNG directly so dev
 // (`electron .`) and packaged builds show the same branding.
 const WINDOW_ICON_CANDIDATES = Object.freeze([

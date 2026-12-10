@@ -475,7 +475,6 @@ jobs:
         include:
           - { name: linux-x64,   os: ubuntu-latest, args: --linux --x64 }
           - { name: windows-x64, os: windows-latest, args: --win --x64, cert: WIN_CSC_LINK, pass: WIN_CSC_PASSWORD }
-          - { name: macos-arm64, os: macos-latest, args: --mac --arm64, cert: MAC_CSC_LINK, pass: MAC_CSC_PASSWORD, notarize: true }
 
     steps:
       - uses: actions/checkout@v4
@@ -506,9 +505,7 @@ jobs:
         # is the current behaviour. electron-builder reads CSC_LINK and
         # CSC_KEY_PASSWORD from the environment, so this needs no package.json change.
         #
-        # macOS and Windows use *different* secrets because CSC_LINK is a single
-        # variable: pointing both at one P12 would sign the .exe with the Apple
-        # identity. The per-platform secret name comes from the matrix.
+        # Windows signing uses the per-platform secret name from the matrix.
         if: matrix.cert != ''
         shell: bash
         # Matrix values arrive as env vars rather than being interpolated into the
@@ -538,33 +535,6 @@ jobs:
           echo "CSC_KEY_PASSWORD=$PW" >> "$GITHUB_ENV"
           echo "SIGNED=true" >> "$GITHUB_ENV"
           echo "::notice::signing $MATRIX_NAME with $CERT_SECRET"
-
-      - name: Set up macOS notarisation
-        # electron-builder notarises when APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD and
-        # APPLE_TEAM_ID are all present. Each is checked separately so a
-        # half-configured secret set is reported rather than silently skipped.
-        if: matrix.notarize
-        shell: bash
-        env:
-          ID: ${{ secrets.APPLE_ID }}
-          PW: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
-          TEAM: ${{ secrets.APPLE_TEAM_ID }}
-        run: |
-          set -euo pipefail
-          MISSING=""
-          [ -n "$ID" ]   || MISSING="$MISSING APPLE_ID"
-          [ -n "$PW" ]   || MISSING="$MISSING APPLE_APP_SPECIFIC_PASSWORD"
-          [ -n "$TEAM" ] || MISSING="$MISSING APPLE_TEAM_ID"
-          if [ -n "$MISSING" ]; then
-            echo "::notice::notarisation skipped - unset:$MISSING. The .dmg will be signed but not notarised."
-            echo "NOTARIZED=false" >> "$GITHUB_ENV"
-            exit 0
-          fi
-          echo "APPLE_ID=$ID" >> "$GITHUB_ENV"
-          echo "APPLE_APP_SPECIFIC_PASSWORD=$PW" >> "$GITHUB_ENV"
-          echo "APPLE_TEAM_ID=$TEAM" >> "$GITHUB_ENV"
-          echo "NOTARIZED=true" >> "$GITHUB_ENV"
-          echo "::notice::notarisation enabled for team $TEAM"
 
       - name: Install system dependencies for Linux packaging
         if: runner.os == 'Linux'
@@ -609,11 +579,11 @@ jobs:
           MATRIX_NAME: ${{ matrix.name }}
         run: |
           set -euo pipefail
-          # Dedupe into a per-platform directory so four runners can hand their
+          # Dedupe into a per-platform directory so both runners can hand their
           # artefacts to one publish job without filename collisions.
           mkdir -p "artifacts/$MATRIX_NAME"
           find release -maxdepth 1 -type f \
-            \( -name '*.exe' -o -name '*.msi' -o -name '*.dmg' -o -name '*.zip' \
+            \( -name '*.exe' -o -name '*.msi' -o -name '*.zip' \
                -o -name '*.AppImage' -o -name '*.deb' -o -name '*.rpm' -o -name '*.pacman' -o -name '*.pkg.tar.zst' -o -name '*.blockmap' -o -name '*.yml' \) \
             -exec cp {} "artifacts/$MATRIX_NAME/" \;
           if [ -z "$(ls -A "artifacts/$MATRIX_NAME")" ]; then
@@ -736,7 +706,6 @@ jobs:
             artifacts/**/*.apk
             artifacts/**/*.exe
             artifacts/**/*.msi
-            artifacts/**/*.dmg
             artifacts/**/*.AppImage
             artifacts/**/*.deb
             artifacts/**/*.rpm

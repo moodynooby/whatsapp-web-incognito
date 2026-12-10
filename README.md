@@ -54,8 +54,6 @@ If you want to see what kind of messages WhatsApp is sending and receiving over 
 This is more experimental, but should work.
 If you want to use this extension in Firefox, you can load it using the developer page as explained in issue [#38](https://github.com/tomer8007/whatsapp-web-incognito/issues/38)
 
-For Safari (macOS & iOS), you can use the automatically converted Xcode project. Simply download the latest artifact from the [GitHub Actions tab](../../actions), open it in Xcode, and run the extension on your device.
-
 ## Privacy
 No data is ever transmitted to anywhere. Privacy policy [here](https://github.com/tomer8007/whatsapp-web-incognito/wiki/Chrome-Extension-Privacy-Policy).
 
@@ -126,7 +124,7 @@ If CI is red, `pnpm check` reproduces it locally.
 
 [`ci.yml`](.github/workflows/ci.yml) runs on every push and PR: version consistency,
 all three build targets, the bundle assertions, the tests, and an
-`electron-builder` packaging check. It also packages on Linux, Windows and macOS so
+`electron-builder` packaging check. It also packages on Linux and Windows so
 a platform-specific failure shows up in the PR checks instead of at release time.
 
 ## Releasing
@@ -165,7 +163,7 @@ other. `bump_manifest` only works from `master`.
 ### What you get
 
 - `WAIncognito-<version>-chrome.zip` and `-firefox.zip` — the loadable extensions
-- AppImage + deb + rpm + pacman (Linux), NSIS installer (Windows), `.dmg` x64 and arm64 (macOS)
+- AppImage + deb + rpm + pacman (Linux), NSIS installer (Windows)
 
 The zips are reproducible: the same commit always produces the same bytes, so you can
 tell a real change from noise by comparing checksums. `scripts/package-ext.mjs` reproduces
@@ -175,23 +173,16 @@ the property still holds rather than assuming it.
 
 ## Signing
 
-Unsigned by default. macOS users have to right-click → Open, and Windows shows a
-SmartScreen warning. To turn signing on, add these repository secrets and nothing
-else — the workflow signs automatically when they are present:
+Unsigned by default; Windows shows a SmartScreen warning. To turn signing on, add
+these repository secrets — the workflow signs automatically when they are present:
 
 | Secret | Value |
 | --- | --- |
-| `MAC_CSC_LINK` | `base64 -w0 cert.p12` (Apple Developer) |
-| `MAC_CSC_PASSWORD` | that file's password |
 | `WIN_CSC_LINK` | `base64 -w0 cert.pfx` (Windows) |
 | `WIN_CSC_PASSWORD` | its password |
-| `APPLE_ID` | Apple account, for notarisation |
-| `APPLE_APP_SPECIFIC_PASSWORD` | app-specific password for that account |
-| `APPLE_TEAM_ID` | 10-character team id |
 
-Notarisation needs all three `APPLE_*` values. Each installer job reports whether it
-was signed, so a missing secret is obvious in the run summary rather than in a
-support ticket.
+The installer job reports whether it was signed, so a missing secret is obvious in
+the run summary rather than in a support ticket.
 
 ## If you change the release workflow
 
@@ -208,15 +199,11 @@ The decision logic is bash, and a few of its rules are easy to break by accident
   `(x || 0) ":" y`.
 - Multi-line values need the `key<<DELIM` form in `$GITHUB_OUTPUT`; a bare
   `key=$value` loses everything after the first line.
-- On macOS runners, use `base64 -D` (not GNU `-d`/`-o`) if you shell out to
-  `base64`. Decoding with node avoids the whole question.
-
 Each of those was a real bug that reached a draft of this workflow before being
 caught by running the steps locally.
 
 ## Also in `.github/workflows`
 
-- `convert-to-safari.yml` converts the extension to a Safari/Xcode project. Untouched.
 - Store submission (Chrome Web Store, AMO) is not automated; the zips are attached to
   the GitHub release only.
 - There is no `CHANGELOG.md`. Release notes are GitHub's generated ones.
