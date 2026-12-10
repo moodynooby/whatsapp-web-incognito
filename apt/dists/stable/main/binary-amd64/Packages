@@ -1,15 +1,15 @@
 Package: waincognito
-Version: 2.6.86
+Version: 2.7.1
 Architecture: amd64
 Maintainer: manas <immanasdoshi@gmail.com>
-Installed-Size: 291368
+Installed-Size: 291420
 Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0
 Recommends: libappindicator3-1
-Filename: pool/main/waincognito_2.6.86_amd64.deb
-Size: 99260008
-MD5sum: 99b229d1d3e6bfce96ad98607280aaed
-SHA1: 1bdd031cbd81722b7345d1d4305f006a90bb5b56
-SHA256: 91f0fe849875946d6e271f827dbab94586653701e7ed515b4ad94862da424661
+Filename: pool/main/waincognito_2.7.1_amd64.deb
+Size: 100252956
+MD5sum: ed9fa147884f86f0a029529553978c38
+SHA1: 752051ac3a12044a050998cea37ae2265eecd329
+SHA256: 5ac7cb653c28e506496446f0be7caf5b76d87bb713d6a04a267e75a21167ca1d
 Section: default
 Priority: optional
 Homepage: https://github.com/moodynooby/whatsapp-web-incognito
