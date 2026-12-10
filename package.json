@@ -2,7 +2,7 @@
   "name": "waincognito",
   "productName": "WAIncognito",
   "desktopName": "waincognito",
-  "version": "2.6.86",
+  "version": "2.7.1",
   "description": "Be invisible on WhatsApp Web by disabling read receipts and presence updates",
   "license": "GPL-3.0",
   "private": true,
@@ -60,6 +60,9 @@
     ],
     "linux": {
       "icon": "app/packaging/icon.png",
+      "mimeTypes": [
+        "x-scheme-handler/whatsapp"
+      ],
       "target": [
         "AppImage",
         "deb",
@@ -99,6 +102,14 @@
     },
     "mac": {
       "icon": "app/packaging/icon.icns",
+      "protocols": [
+        {
+          "name": "WAIncognito WhatsApp links",
+          "schemes": [
+            "whatsapp"
+          ]
+        }
+      ],
       "target": [
         "dmg"
       ],

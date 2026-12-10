@@ -241,6 +241,12 @@ function handleDeepLink(url) {
   showWindow(win);
 }
 
+// macOS delivers registered URL schemes through this event; attach before ready.
+app.on('open-url', (event, url) => {
+  event.preventDefault();
+  handleDeepLink(url);
+});
+
 /**
  * Take the queued deep link, if any, and navigate to it. Clears the slot BEFORE awaiting
  * the load so a second caller cannot pick up the same URL and navigate twice.
@@ -379,8 +385,12 @@ function guard(label, fn, fallback) {
 // be required from `node --test`. Re-exported below, since they were part of this file's
 // public surface before.
 
-const { ALLOWED_NAV_HOST, isAllowedNavigation, isOpenableExternal, isInAppViewer } =
-  require('./url-policy');
+const {
+  ALLOWED_NAV_HOST,
+  isAllowedNavigation,
+  isOpenableExternal,
+  isInAppViewer,
+} = require('./url-policy');
 
 function hostOf(url) {
   try { return new URL(String(url)).hostname.toLowerCase(); } catch (e) { return ''; }
@@ -1072,7 +1082,7 @@ function installNavigationLock(win) {
   //      createWindow) an inherited preload would run with Node in a window rendering
   //      untrusted remote content. That is the exact risk the navigation lock below
   //      exists to prevent, so the viewer window gets none of our machinery.
-  //   2. Genuine http(s) links (web.whatsapp.com, article links) go to the OS browser.
+  //   2. Genuine http(s) links go to the OS browser.
   //   3. Everything else — javascript:, intent:, file: — is dropped silently. Handing a
   //      non-web scheme to the OS opens a file handler on attacker-chosen input.
   guard('setWindowOpenHandler', () => {
@@ -1952,12 +1962,17 @@ function startTray(opts) {
 // ---------------------------------------------------------------- boot
 
 function boot() {
-  // Task 7: register whatsapp:// protocol handler (before app.whenReady for Linux/macOS)
-  if (process.defaultApp) {
-    app.setAsDefaultProtocolClient('whatsapp', process.execPath, [require('node:path').resolve(__dirname, '../..')]);
-  } else {
-    app.setAsDefaultProtocolClient('whatsapp');
+  let protocolRegistered = null;
+  try {
+    protocolRegistered = process.defaultApp
+      ? app.setAsDefaultProtocolClient('whatsapp', process.execPath, [path.resolve(__dirname, '../..')])
+      : app.setAsDefaultProtocolClient('whatsapp');
+  } catch (e) {
+    warn('whatsapp:// protocol registration failed:', (e && e.message) || e);
   }
+  if (protocolRegistered === true) log('registered whatsapp:// protocol handler');
+  else if (protocolRegistered === false) warn('OS did not register the whatsapp:// protocol handler');
+
   // Check for a deep link on cold start (argv)
   const coldUrl = process.argv.find(isDeepLink);
   if (coldUrl) _pendingDeepLink = buildDeepLinkUrl(coldUrl) || null;
@@ -1969,16 +1984,14 @@ function boot() {
   state.startHidden = isHiddenLaunch;
 
   app.on('second-instance', (_event, argv) => {
-    const win = state.win;
-    if (!win || win.isDestroyed()) return;
-    showWindow(win);
-    // Task 7: handle deep link from second launch
     const url = argv.find(isDeepLink);
-    if (url) handleDeepLink(url);
+    if (url) {
+      handleDeepLink(url);
+      return;
+    }
+    const win = state.win;
+    if (win && !win.isDestroyed()) showWindow(win);
   });
-
-  // macOS: opened-url event for protocol links
-  app.on('open-url', (_event, url) => { handleDeepLink(url); });
 
   app.on('window-all-closed', () => {
     // Tray-resident: staying alive with no window is the point (§9.3). Only quit when

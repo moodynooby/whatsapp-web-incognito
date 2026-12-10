@@ -10,12 +10,11 @@
 const WHATSAPP_ORIGIN = 'https://web.whatsapp.com';
 
 /**
- * Turn a `whatsapp://` URI into a web.whatsapp.com URL, or return null to refuse it.
+ * Turn a documented `whatsapp://` URI into a web.whatsapp.com URL, or return null.
  *
- * Only `send` is accepted. This is a deliberate allowlist rather than a denylist: the
- * scheme is a generic one that other apps also register, so an incoming URI is untrusted
- * input, and any host we have not explicitly taught ourselves to understand is refused
- * instead of being passed to loadURL.
+ * This is a deliberate allowlist rather than a denylist: the scheme is a generic one that
+ * other apps also register, so an incoming URI is untrusted input. Only the documented
+ * `app` and `send` actions are translated; unknown hosts are refused.
  *
  * The phone number and body are re-encoded rather than concatenated, so a crafted link
  * cannot smuggle a second query parameter (`&`, `#`) into the URL we build.
@@ -30,8 +29,17 @@ function buildDeepLinkUrl(raw) {
   } catch (e) {
     return null;                       // not a URL at all
   }
-  if (parsed.protocol !== 'whatsapp:') return null;
-  if (parsed.hostname !== 'send') return null;
+  if (parsed.protocol !== 'whatsapp:' || parsed.username || parsed.password || parsed.port) return null;
+
+  if (
+    parsed.hostname === 'app' &&
+    (parsed.pathname === '' || parsed.pathname === '/') &&
+    !parsed.search &&
+    !parsed.hash
+  ) {
+    return `${WHATSAPP_ORIGIN}/`;
+  }
+  if (parsed.hostname !== 'send' || (parsed.pathname !== '' && parsed.pathname !== '/')) return null;
 
   const phone = parsed.searchParams.get('phone') || '';
   const text = parsed.searchParams.get('text') || '';

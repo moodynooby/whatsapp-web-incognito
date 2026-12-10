@@ -13,6 +13,10 @@ const { buildDeepLinkUrl, isDeepLink } = require('./deep-link');
 
 // ---------------------------------------------------------------- accepted
 
+test('the documented app link opens the WAIncognito WhatsApp Web session', () => {
+  assert.strictEqual(buildDeepLinkUrl('whatsapp://app'), 'https://web.whatsapp.com/');
+});
+
 test('a send link with a phone number becomes a web.whatsapp.com URL', () => {
   assert.strictEqual(
     buildDeepLinkUrl('whatsapp://send?phone=15551234567'),
@@ -43,6 +47,10 @@ test('an unknown host is refused rather than passed through', () => {
     'whatsapp://evil.example.com/?phone=1',
     'whatsapp://web.whatsapp.com.evil.test/send?phone=1',
     'whatsapp://CALL?phone=1',
+    'whatsapp://app/extra',
+    'whatsapp://app?text=unexpected',
+    'whatsapp://send/extra?phone=1',
+    'whatsapp://user@send?phone=1',
   ]) {
     assert.strictEqual(buildDeepLinkUrl(raw), null, raw);
   }

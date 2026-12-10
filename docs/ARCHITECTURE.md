@@ -58,6 +58,10 @@ Declared once (`PARTITION`) for both `session.fromPartition(PARTITION)` and `web
 
 `assessEngine()` verifies `process.versions.chrome` meets WhatsApp Web's minimum supported Chromium major version before proceeding. `DESKTOP_UA` stays synchronized across `shared/bundle_manifest.js`, `rules.json`, and `MainActivity.kt` (`A-ua`).
 
+### C7 — Register the `whatsapp://` OS protocol
+
+The packaged app declares the `whatsapp` scheme with macOS and Linux metadata; Windows registers it at first app launch. OS-delivered `whatsapp://app` and `whatsapp://send` links are handled in WAIncognito. HTTPS links such as `chat.whatsapp.com` and `wa.me` are not claimed or rewritten by the app.
+
 ---
 
 ## 3. Single-world UMD & Electron page hooks
