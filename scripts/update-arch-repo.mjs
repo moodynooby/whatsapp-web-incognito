@@ -112,7 +112,7 @@ for (const arch of archs) {
   const archDir = join(outDir, arch);
   mkdirSync(archDir, { recursive: true });
 
-  const existingPkgs = readdirSync(archDir).filter((f) => PACMAN_PKG_SUFFIXES.some((s) => f.name.endsWith(s)));
+  const existingPkgs = readdirSync(archDir).filter((f) => PACMAN_PKG_SUFFIXES.some((s) => f.endsWith(s)));
 
   if (existingPkgs.length === 0) continue;
 

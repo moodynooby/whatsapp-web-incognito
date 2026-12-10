@@ -27,7 +27,7 @@
     "check": "node scripts/one.mjs --no-app",
     "verify": "node scripts/verify-bundles.mjs",
     "pretest": "node scripts/build.mjs --target=electron",
-    "test": "node --test \"app/electron/*.test.js\"",
+    "test": "node --test \"app/electron/*.test.js\" scripts/update-arch-repo.test.mjs",
     "dev": "node scripts/dev.mjs",
     "watch": "node scripts/dev.mjs --no-launch",
     "start": "electron . --no-sandbox",
