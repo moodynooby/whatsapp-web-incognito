@@ -1,6 +1,6 @@
 # WAIncognito architecture
 
-Short by design. This file records what is **not obvious from reading the code** and defines the shared invariants across all five shipped targets. Implementation rationale lives in code comments, upstream divergences live in `patches/manifest.json`, and automated guarantees live in `scripts/verify-bundles.mjs` + `app/electron/*.test.js`.
+Short by design. This file records what is **not obvious from reading the code** and defines the shared invariants across all four shipped targets. Implementation rationale lives in code comments, upstream divergences live in `patches/manifest.json`, and automated guarantees live in `scripts/verify-bundles.mjs` + `app/electron/*.test.js`.
 
 ---
 
@@ -13,7 +13,6 @@ One canonical codebase produces five targets from shared definitions under `shar
 | Chrome MV3 extension | `dist/extension/chrome` | `scripts/build.mjs --target=chrome` |
 | Firefox MV3 extension | `dist/extension/firefox` | `scripts/build.mjs --target=firefox` |
 | Android GeckoView extension | `app/android/app/src/main/assets/waincognito` | `scripts/build.mjs --target=geckoview` |
-| Safari / iOS extension | `./extension-source` → Xcode project | `.github/workflows/convert-to-safari.yml` (`build:firefox`) |
 | Electron desktop app | `app/.build/` → `release/` | `scripts/build.mjs --target=electron` |
 
 Shared UMD modules under `shared/` are the single source of truth across Electron (Node main/preload + Chromium page bundles), extensions (service worker / background + popup + content scripts), Android GeckoView, and build/verification scripts:
@@ -60,7 +59,7 @@ Declared once (`PARTITION`) for both `session.fromPartition(PARTITION)` and `web
 
 ### C7 — Register the `whatsapp://` OS protocol
 
-The packaged app declares the `whatsapp` scheme with macOS and Linux metadata; Windows registers it at first app launch. OS-delivered `whatsapp://app` and `whatsapp://send` links are handled in WAIncognito. HTTPS links such as `chat.whatsapp.com` and `wa.me` are not claimed or rewritten by the app.
+The packaged app declares the `whatsapp` scheme with Linux metadata; Windows registers it at first app launch. OS-delivered `whatsapp://app` and `whatsapp://send` links are handled in WAIncognito. HTTPS links such as `chat.whatsapp.com` and `wa.me` are not claimed or rewritten by the app.
 
 ---
 

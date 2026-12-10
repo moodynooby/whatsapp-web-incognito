@@ -188,7 +188,7 @@ const DEBUG_LOG = !!process.env.WAI_DEBUG;
 // The SVGs stay last as a fallback for platforms that do accept them.
 // Same icon as the extension and the window (manifest.json `icons` +
 // `action.default_icon` → images/icon_128_blue.png, which
-// app/packaging/icon.{png,ico,icns} is generated from). Blue first so the
+// app/packaging/icon.{png,ico} is generated from). Blue first so the
 // native app matches the other ones; gray PNGs stay as fallbacks.
 const ICON_CANDIDATES = [
   'icon_128_blue.png',
