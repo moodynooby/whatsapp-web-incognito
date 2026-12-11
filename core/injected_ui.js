@@ -27,7 +27,12 @@ WAIPageBus.onPageMessage('presence:set', function (data)
 WAIPageBus.onPageMessage('ui:paneChatOpened', function ()
 {
     var chat = typeof getCurrentChat === "function" ? getCurrentChat() : null;
-    if (chat && chat.id) chats[chat.id] = chat;
+    if (!chat || !chat.id) return;
+    chats[chat.id] = chat;
+    if (chat.id in blockedChats)
+    {
+        setTimeout(function () { markChatAsBlocked(chat); }, 200);
+    }
 });
 
 WAIPageBus.onPageMessage('ui:dropdownOpened', function ()
