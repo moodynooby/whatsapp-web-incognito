@@ -8,40 +8,40 @@ Codename: stable
 Architectures: amd64 arm64
 Components: main
 Description: Official APT repository for WAIncognito (WhatsApp Incognito Desktop)
-Date: Fri, 11 Dec 2026 08:28:29 GMT
+Date: Sat, 12 Dec 2026 10:52:14 GMT
 Acquire-By-Hash: yes
 MD5Sum:
- 90d64fcf6ff3c07769402d31b69c6b30 737 main/binary-amd64/Packages
- 6776287d3809921507109548e30fe7dc 505 main/binary-amd64/Packages.gz
+ 763ecf93a71c02f5c7edf316e9416ee2 737 main/binary-amd64/Packages
+ 5f80b838e366ad6894e41144d11f6191 504 main/binary-amd64/Packages.gz
  d41d8cd98f00b204e9800998ecf8427e 0 main/binary-arm64/Packages
  7029066c27ac6f5ef18d660d5741979a 20 main/binary-arm64/Packages.gz
- 04c53a6d79ffa7e8e0d88b581f002d7d 592 main/binary-amd64/Packages.xz
+ fca63f0bd5da10c4b1ea207485837769 592 main/binary-amd64/Packages.xz
  8dc5aea5b03dff8595f096f9e368e888 32 main/binary-arm64/Packages.xz
 SHA1:
- 5dfd53e9a7361eaf45f1d238cfe3a4f156052ff7 737 main/binary-amd64/Packages
- ae3a4cbbb705998b471bf25554e2f16fb2d840ef 505 main/binary-amd64/Packages.gz
+ 66188448d1b56172ba2ab34261c8b3e682dc59f0 737 main/binary-amd64/Packages
+ 66d680aae1b3fb307b6a925d639e77c1bc11c17e 504 main/binary-amd64/Packages.gz
  da39a3ee5e6b4b0d3255bfef95601890afd80709 0 main/binary-arm64/Packages
  46c6643f07aa7f6bfe7118de926b86defc5087c4 20 main/binary-arm64/Packages.gz
- af11cb81934002843ab052f9f4dd3f3c356d86fd 592 main/binary-amd64/Packages.xz
+ e2ae86980a2f8968773d785d64d4f1cba45b2d19 592 main/binary-amd64/Packages.xz
  9746882f4236fa1c3a8f86be2f1d9c46680c0b10 32 main/binary-arm64/Packages.xz
 SHA256:
- 09c26e778654882b520b55c485e5ca4f9b578250336e25b531b3487d02f0f857 737 main/binary-amd64/Packages
- 27a399dd5837d8b8e07eb89f70e224760b02da1199745ad19c42bace5b093eb6 505 main/binary-amd64/Packages.gz
+ 22a1073854f6f3bf75bc4b46944a425708f60cabad5a866c6dd385ca5e0efbd8 737 main/binary-amd64/Packages
+ 4c1c18b81c95184ead48bde5b6d71b3a6ae40c578ad87d6697ccca953304c6b0 504 main/binary-amd64/Packages.gz
  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/binary-arm64/Packages
  59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2 20 main/binary-arm64/Packages.gz
- 031d5f80f7ee45fb0173eefc4df685f064829b4e73b66b681a36e7e6f4858d95 592 main/binary-amd64/Packages.xz
+ 96d57519156c52e00484ac4aa05edee6fb0654273673f96117c6e6fbc4ef4290 592 main/binary-amd64/Packages.xz
  0040f94d11d0039505328a90b2ff48968db873e9e7967307631bf40ef5679275 32 main/binary-arm64/Packages.xz
 SHA512:
- 0cbe7d07322e21dd5d42841c8971db93c71f7388b14593ff2a6a9901b3d5d27efaed69c53bfcd9f526c50bd7070c211ffe6474e63fb634d6e8a47e6727b3b5dd 737 main/binary-amd64/Packages
- 96fac520bce67f92ccfdd02988883659f9a525f1ab7e14e3aaa584586a58760c4b049e937bf6d0ea3c4dace835c28f044ad3ae7b13e1b50fcd4713c106b7f847 505 main/binary-amd64/Packages.gz
+ 70540d9b2d95107b3f35d59e2933bed698ad7e71482cafd4defd7a8eedbc6a55914538c8178bb16c770183c413cd5df62f12545a740378b566e25642534ce5ff 737 main/binary-amd64/Packages
+ a2cac61051c75c2e30165a1a33e5c5388360d517867adde9f8b2d8c953f9cf2cc0cf177b0dfd7735f00a5df1a4f5b0875b5ae63ab3d31864db85d6932f6eaf39 504 main/binary-amd64/Packages.gz
  cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e 0 main/binary-arm64/Packages
  7e8e93f4a89ce7fae011403e14a1d53544c6e6f6b6010d61129dc27937806d2b03802610d7999eab33a4c36b0f9e001d9d76001b8354087634c1aa9c740c536f 20 main/binary-arm64/Packages.gz
- 144e1a64b6585f6d7df76ca466936e7efbb0912a50f25ba39a78bfe6ec0ad9e7997951bda4f2fad3c988ad3e431d04c6352ec93c83ed48b13a1ed40d2a1b80b4 592 main/binary-amd64/Packages.xz
+ 284a001c415a3e7da07039413106cfdfdf8bed5ad56038931dba07fe6a1fe6bc61fb162d41c1b9580763aecdf0dd3eb2871ffffdf56ad8cf74ffcab8ffe5117e 592 main/binary-amd64/Packages.xz
  034b32f1138322638c7a5b7949a3b184c6a4cdfd003360a496c08c56c2cc645c94fbe9cdf9d84c963af6dda6c442717cd61d7e1cecf7024bd463f6f5196c5527 32 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQSBjtWCY8Cz88rq8UYSGRtVZD/NzgUCaxu0LQAKCRASGRtVZD/N
-zsYIAQDqtX6srWZClBZNwBzRpxeukPdmoXpNY8Io94YlVUX8ggEAhuYWzWXlLhJA
-2uTOCXYYsiBym14Y+oJRHmFcHrUp8w8=
-=rPYg
+iHUEARYKAB0WIQSBjtWCY8Cz88rq8UYSGRtVZD/NzgUCax0nXgAKCRASGRtVZD/N
+zggwAQDRnGsUKPpVTKLtccNJcRWkFbqf45X2Htjamt9LbDAdNQEAl04djks1Ucqu
+lBJKn85D+xb19Zr8BqmbPFGH4HG+Cg0=
+=Dpfw
 -----END PGP SIGNATURE-----
