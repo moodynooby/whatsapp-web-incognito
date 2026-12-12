@@ -14,6 +14,10 @@ var wsHook = {};
 		return e;
 	};
 
+	// Keep the real constructor: the Electron preload stores it in __WAI_NATIVE_WS__
+	// before this hook runs; in the extension context it is still window.WebSocket.
+	var _WS = window.__WAI_NATIVE_WS__ || WebSocket;
+
 	// hook it
 	WebSocket = function(url, protocols) 
 	{
@@ -63,7 +67,7 @@ var wsHook = {};
 				return;
 			}
 		
-			wsHook.after(new MutableMessageEvent(event), this.url).then(function(modifiedEvent)
+			Promise.resolve(wsHook.after(new MutableMessageEvent(event), this.url)).then(function(modifiedEvent)
 			{
 				if (modifiedEvent != null)
 					onmessageFunction.apply(this, [modifiedEvent]);
