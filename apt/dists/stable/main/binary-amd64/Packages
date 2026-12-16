@@ -1,0 +1,20 @@
+Package: waincognito
+Version: 2.8.2
+Architecture: amd64
+Maintainer: manas <immanasdoshi@gmail.com>
+Installed-Size: 291433
+Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0
+Recommends: libappindicator3-1
+Filename: pool/main/waincognito_2.8.2_amd64.deb
+Size: 100299792
+MD5sum: 25f1712cf14b08777358ab3e0c097994
+SHA1: 6e04375ee05db67987156b6ee32b6756a5af1097
+SHA256: d14534b82aebada4d611b38586de24d6ce8e19b94eb338994fba9c201d15ad8e
+Section: default
+Priority: optional
+Homepage: https://github.com/moodynooby/whatsapp-web-incognito
+Description:
+  Be invisible on WhatsApp Web by disabling read receipts and presence updates
+License: GPL-3.0
+Vendor: manas <immanasdoshi@gmail.com>
+
