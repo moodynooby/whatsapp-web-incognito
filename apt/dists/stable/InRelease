@@ -1,0 +1,47 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: WAIncognito
+Label: WAIncognito
+Suite: stable
+Codename: stable
+Architectures: amd64 arm64
+Components: main
+Description: Official APT repository for WAIncognito (WhatsApp Incognito Desktop)
+Date: Sat, 26 Dec 2026 08:45:59 GMT
+Acquire-By-Hash: yes
+MD5Sum:
+ 9b935507bfb33dd83a4b9b74b4821302 655 main/binary-amd64/Packages
+ c8c44a6e47edb8970124a6c85dfd16df 436 main/binary-amd64/Packages.gz
+ d41d8cd98f00b204e9800998ecf8427e 0 main/binary-arm64/Packages
+ 7029066c27ac6f5ef18d660d5741979a 20 main/binary-arm64/Packages.gz
+ df5bb6df88fb061830e3692d8c3ad34f 524 main/binary-amd64/Packages.xz
+ 8dc5aea5b03dff8595f096f9e368e888 32 main/binary-arm64/Packages.xz
+SHA1:
+ e0f58e15bda2136ebec9ccd12557dfb7aa0e4b11 655 main/binary-amd64/Packages
+ 8ae5b6d46d238639e80e236a0fa5120775a7fb43 436 main/binary-amd64/Packages.gz
+ da39a3ee5e6b4b0d3255bfef95601890afd80709 0 main/binary-arm64/Packages
+ 46c6643f07aa7f6bfe7118de926b86defc5087c4 20 main/binary-arm64/Packages.gz
+ fe5c9756209a3361d455ca16fcefb70fbc9a845f 524 main/binary-amd64/Packages.xz
+ 9746882f4236fa1c3a8f86be2f1d9c46680c0b10 32 main/binary-arm64/Packages.xz
+SHA256:
+ fca82dfdd600cef66a1278c40c907acfeeecc16398c659bda4584e3cce426cc9 655 main/binary-amd64/Packages
+ fa2f4239185d2ac4caf0e7a0ebb15cb759a54c0ed582f91058fe4ceacfb53072 436 main/binary-amd64/Packages.gz
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/binary-arm64/Packages
+ 59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2 20 main/binary-arm64/Packages.gz
+ 579c008f74270272aeb07bcd0ddae58b031a2d0d465e0163be403b23089b6afd 524 main/binary-amd64/Packages.xz
+ 0040f94d11d0039505328a90b2ff48968db873e9e7967307631bf40ef5679275 32 main/binary-arm64/Packages.xz
+SHA512:
+ 0f6797572a7d347aa9eacf1772b2a10ae6d4e5ef5361f08c054d249be25d40e2ec5f0403bb005d9d4bce16f888bd612ecc71623edd689c69efa1988279b756e1 655 main/binary-amd64/Packages
+ bd7065b77f81ba2543c6fbe8b8d6e28fd08fdd8fd490c892e647838d9d790e7ab789a610942b8ec74cbcb11c2d941f93174b75ed33157d566e593aefa280beef 436 main/binary-amd64/Packages.gz
+ cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e 0 main/binary-arm64/Packages
+ 7e8e93f4a89ce7fae011403e14a1d53544c6e6f6b6010d61129dc27937806d2b03802610d7999eab33a4c36b0f9e001d9d76001b8354087634c1aa9c740c536f 20 main/binary-arm64/Packages.gz
+ cada49989e23b5113bdb355d3e331c9a65971eceef1197792a573c5ddcfedcf5e8a10fb398d775a40e78600eef5ffeab9acdeec9f926cf41bc2f23cdc9356e3a 524 main/binary-amd64/Packages.xz
+ 034b32f1138322638c7a5b7949a3b184c6a4cdfd003360a496c08c56c2cc645c94fbe9cdf9d84c963af6dda6c442717cd61d7e1cecf7024bd463f6f5196c5527 32 main/binary-arm64/Packages.xz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQSBjtWCY8Cz88rq8UYSGRtVZD/NzgUCay9+xwAKCRASGRtVZD/N
+zjV9AP42Tt8hlsPtfKJGBtIJHT9N7h4YT9gnl92SBcgRWrrBUAEAmOUxdTVwjS/U
+qvfydu8J3GKlRYzN/gv5uTQuaMw5+gQ=
+=eQTE
+-----END PGP SIGNATURE-----
