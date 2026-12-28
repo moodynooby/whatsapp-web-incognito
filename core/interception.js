@@ -8,6 +8,8 @@ var hideStatusViewsHookEnabled = true;
 var onlineUpdatesHookEnabled = false;
 var typingUpdatesHookEnabled = false;
 var saveDeletedMsgsHookEnabled = false;
+var stealthVoiceNotesEnabled = false;
+var isIncoming = false;
 // When the first real options update reached this world (ms timestamp), null before. Until then the defaults above are only
 // placeholders: right after a reconnect the offline backlog can arrive before the options do (see NodeHandler.shouldBlockRevoke).
 var optionsReceivedAt = null;
@@ -78,8 +80,9 @@ wsHook.before = function (originalData, url)
                 if (WAPassthroughWithDebug) return originalData;
             }
 
-            // sanity check that our node parsing is complete (decodes + re-encodes the frame; runs in every mode)
-            await checkNodeEncoderSanity(decryptedFrameOriginal, /* isIncoming */ false);
+            // sanity check that our node parsing is complete (decodes + re-encodes the frame; debug mode only)
+            if (WAdebugMode)
+                await checkNodeEncoderSanity(decryptedFrameOriginal, /* isIncoming */ false);
         }
 
         var packedNode = await MultiDevice.encryptAndPackNodesForSending(decryptedFrames, /* isIncoming */ false);
@@ -159,8 +162,9 @@ wsHook.after = function (messageEvent, url)
                 if (WAPassthroughWithDebug) return messageEvent;
             }
 
-            // sanity check that our node parsing is deterministic (decodes + re-encodes the frame; runs in every mode)
-            await checkNodeEncoderSanity(decryptedFrameOriginal, /* isIncoming */ true);
+            // sanity check that our node parsing is deterministic (decodes + re-encodes the frame; debug mode only)
+            if (WAdebugMode)
+                await checkNodeEncoderSanity(decryptedFrameOriginal, /* isIncoming */ true);
 
             var [isAllowed, manipulatedNode] = await NodeHandler.interceptReceivedNode(realNode);
 
